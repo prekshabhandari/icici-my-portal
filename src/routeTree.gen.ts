@@ -14,6 +14,7 @@ import { Route as AppIndexRouteImport } from './routes/_app.index'
 import { Route as AppPortfolioRouteImport } from './routes/_app.portfolio'
 import { Route as AppPeersRouteImport } from './routes/_app.peers'
 import { Route as AppGoalsRouteImport } from './routes/_app.goals'
+import { Route as AppCoachRouteImport } from './routes/_app.coach'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -39,14 +40,21 @@ const AppGoalsRoute = AppGoalsRouteImport.update({
   path: '/goals',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCoachRoute = AppCoachRouteImport.update({
+  id: '/coach',
+  path: '/coach',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/coach': typeof AppCoachRoute
   '/goals': typeof AppGoalsRoute
   '/peers': typeof AppPeersRoute
   '/portfolio': typeof AppPortfolioRoute
 }
 export interface FileRoutesByTo {
+  '/coach': typeof AppCoachRoute
   '/goals': typeof AppGoalsRoute
   '/peers': typeof AppPeersRoute
   '/portfolio': typeof AppPortfolioRoute
@@ -55,6 +63,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
+  '/_app/coach': typeof AppCoachRoute
   '/_app/goals': typeof AppGoalsRoute
   '/_app/peers': typeof AppPeersRoute
   '/_app/portfolio': typeof AppPortfolioRoute
@@ -62,12 +71,13 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/goals' | '/peers' | '/portfolio'
+  fullPaths: '/' | '/coach' | '/goals' | '/peers' | '/portfolio'
   fileRoutesByTo: FileRoutesByTo
-  to: '/goals' | '/peers' | '/portfolio' | '/'
+  to: '/coach' | '/goals' | '/peers' | '/portfolio' | '/'
   id:
     | '__root__'
     | '/_app'
+    | '/_app/coach'
     | '/_app/goals'
     | '/_app/peers'
     | '/_app/portfolio'
@@ -115,10 +125,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGoalsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/coach': {
+      id: '/_app/coach'
+      path: '/coach'
+      fullPath: '/coach'
+      preLoaderRoute: typeof AppCoachRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
+  AppCoachRoute: typeof AppCoachRoute
   AppGoalsRoute: typeof AppGoalsRoute
   AppPeersRoute: typeof AppPeersRoute
   AppPortfolioRoute: typeof AppPortfolioRoute
@@ -126,6 +144,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppCoachRoute: AppCoachRoute,
   AppGoalsRoute: AppGoalsRoute,
   AppPeersRoute: AppPeersRoute,
   AppPortfolioRoute: AppPortfolioRoute,
