@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app.index'
 import { Route as AppPortfolioRouteImport } from './routes/_app.portfolio'
+import { Route as AppPeersRouteImport } from './routes/_app.peers'
 import { Route as AppGoalsRouteImport } from './routes/_app.goals'
 
 const AppRoute = AppRouteImport.update({
@@ -28,6 +29,11 @@ const AppPortfolioRoute = AppPortfolioRouteImport.update({
   path: '/portfolio',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPeersRoute = AppPeersRouteImport.update({
+  id: '/peers',
+  path: '/peers',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppGoalsRoute = AppGoalsRouteImport.update({
   id: '/goals',
   path: '/goals',
@@ -37,10 +43,12 @@ const AppGoalsRoute = AppGoalsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/goals': typeof AppGoalsRoute
+  '/peers': typeof AppPeersRoute
   '/portfolio': typeof AppPortfolioRoute
 }
 export interface FileRoutesByTo {
   '/goals': typeof AppGoalsRoute
+  '/peers': typeof AppPeersRoute
   '/portfolio': typeof AppPortfolioRoute
   '/': typeof AppIndexRoute
 }
@@ -48,15 +56,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/_app/goals': typeof AppGoalsRoute
+  '/_app/peers': typeof AppPeersRoute
   '/_app/portfolio': typeof AppPortfolioRoute
   '/_app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/goals' | '/portfolio'
+  fullPaths: '/' | '/goals' | '/peers' | '/portfolio'
   fileRoutesByTo: FileRoutesByTo
-  to: '/goals' | '/portfolio' | '/'
-  id: '__root__' | '/_app' | '/_app/goals' | '/_app/portfolio' | '/_app/'
+  to: '/goals' | '/peers' | '/portfolio' | '/'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/_app/goals'
+    | '/_app/peers'
+    | '/_app/portfolio'
+    | '/_app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -86,6 +101,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPortfolioRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/peers': {
+      id: '/_app/peers'
+      path: '/peers'
+      fullPath: '/peers'
+      preLoaderRoute: typeof AppPeersRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/goals': {
       id: '/_app/goals'
       path: '/goals'
@@ -98,12 +120,14 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppGoalsRoute: typeof AppGoalsRoute
+  AppPeersRoute: typeof AppPeersRoute
   AppPortfolioRoute: typeof AppPortfolioRoute
   AppIndexRoute: typeof AppIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppGoalsRoute: AppGoalsRoute,
+  AppPeersRoute: AppPeersRoute,
   AppPortfolioRoute: AppPortfolioRoute,
   AppIndexRoute: AppIndexRoute,
 }
