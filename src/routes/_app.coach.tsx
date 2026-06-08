@@ -20,7 +20,7 @@ const seed: Msg[] = [
 ];
 
 function Coach() {
-  const [msgs, setMsgs] = useState(seed);
+  const [msgs, setMsgs] = useState<Msg[]>(seed);
   const [input, setInput] = useState("");
 
   const send = (text: string) => {
