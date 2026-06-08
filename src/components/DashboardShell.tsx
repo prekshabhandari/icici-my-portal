@@ -10,8 +10,11 @@ import {
   Bell,
   Search,
   TrendingUp,
+  Download,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { exportWealthReport } from "@/lib/exportReport";
+import { toast } from "sonner";
 
 const nav = [
   { to: "/", label: "Home", icon: LayoutDashboard },
