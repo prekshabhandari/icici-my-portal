@@ -16,7 +16,7 @@ const suggestions = [
 
 type Msg = { role: "coach" | "user"; text: string };
 const seed: Msg[] = [
-  { role: "coach", text: "Hi Aarav — your portfolio is up 16.8% (XIRR) and your Wealth Score is 82. Want a full review, or focus on a goal?" },
+  { role: "coach", text: "Hi Preksha — your portfolio is up 16.8% (XIRR) and your Wealth Score is 82. Want a full review, or focus on a goal?" },
 ];
 
 function Coach() {

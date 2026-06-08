@@ -23,7 +23,7 @@ function Home() {
         <div className="absolute inset-0 opacity-60" style={{ background: "var(--gradient-hero)" }} />
         <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <div className="text-[11px] uppercase tracking-widest text-primary font-semibold">Good evening, Aarav</div>
+            <div className="text-[11px] uppercase tracking-widest text-primary font-semibold">Good evening, Preksha</div>
             <h1 className="mt-1 text-3xl lg:text-4xl font-display font-bold">
               Your wealth is <span className="gradient-text">fit & growing</span>
             </h1>
