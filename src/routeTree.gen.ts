@@ -9,61 +9,205 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppIndexRouteImport } from './routes/_app.index'
+import { Route as AppSimulatorRouteImport } from './routes/_app.simulator'
+import { Route as AppRiskRouteImport } from './routes/_app.risk'
+import { Route as AppPortfolioRouteImport } from './routes/_app.portfolio'
+import { Route as AppPeersRouteImport } from './routes/_app.peers'
+import { Route as AppGoalsRouteImport } from './routes/_app.goals'
+import { Route as AppCoachRouteImport } from './routes/_app.coach'
 
-const IndexRoute = IndexRouteImport.update({
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSimulatorRoute = AppSimulatorRouteImport.update({
+  id: '/simulator',
+  path: '/simulator',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRiskRoute = AppRiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPortfolioRoute = AppPortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPeersRoute = AppPeersRouteImport.update({
+  id: '/peers',
+  path: '/peers',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGoalsRoute = AppGoalsRouteImport.update({
+  id: '/goals',
+  path: '/goals',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCoachRoute = AppCoachRouteImport.update({
+  id: '/coach',
+  path: '/coach',
+  getParentRoute: () => AppRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof AppIndexRoute
+  '/coach': typeof AppCoachRoute
+  '/goals': typeof AppGoalsRoute
+  '/peers': typeof AppPeersRoute
+  '/portfolio': typeof AppPortfolioRoute
+  '/risk': typeof AppRiskRoute
+  '/simulator': typeof AppSimulatorRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/coach': typeof AppCoachRoute
+  '/goals': typeof AppGoalsRoute
+  '/peers': typeof AppPeersRoute
+  '/portfolio': typeof AppPortfolioRoute
+  '/risk': typeof AppRiskRoute
+  '/simulator': typeof AppSimulatorRoute
+  '/': typeof AppIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/_app/coach': typeof AppCoachRoute
+  '/_app/goals': typeof AppGoalsRoute
+  '/_app/peers': typeof AppPeersRoute
+  '/_app/portfolio': typeof AppPortfolioRoute
+  '/_app/risk': typeof AppRiskRoute
+  '/_app/simulator': typeof AppSimulatorRoute
+  '/_app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/coach'
+    | '/goals'
+    | '/peers'
+    | '/portfolio'
+    | '/risk'
+    | '/simulator'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/coach'
+    | '/goals'
+    | '/peers'
+    | '/portfolio'
+    | '/risk'
+    | '/simulator'
+    | '/'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/_app/coach'
+    | '/_app/goals'
+    | '/_app/peers'
+    | '/_app/portfolio'
+    | '/_app/risk'
+    | '/_app/simulator'
+    | '/_app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/simulator': {
+      id: '/_app/simulator'
+      path: '/simulator'
+      fullPath: '/simulator'
+      preLoaderRoute: typeof AppSimulatorRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/risk': {
+      id: '/_app/risk'
+      path: '/risk'
+      fullPath: '/risk'
+      preLoaderRoute: typeof AppRiskRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/portfolio': {
+      id: '/_app/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof AppPortfolioRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/peers': {
+      id: '/_app/peers'
+      path: '/peers'
+      fullPath: '/peers'
+      preLoaderRoute: typeof AppPeersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/goals': {
+      id: '/_app/goals'
+      path: '/goals'
+      fullPath: '/goals'
+      preLoaderRoute: typeof AppGoalsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/coach': {
+      id: '/_app/coach'
+      path: '/coach'
+      fullPath: '/coach'
+      preLoaderRoute: typeof AppCoachRouteImport
+      parentRoute: typeof AppRoute
     }
   }
 }
 
+interface AppRouteChildren {
+  AppCoachRoute: typeof AppCoachRoute
+  AppGoalsRoute: typeof AppGoalsRoute
+  AppPeersRoute: typeof AppPeersRoute
+  AppPortfolioRoute: typeof AppPortfolioRoute
+  AppRiskRoute: typeof AppRiskRoute
+  AppSimulatorRoute: typeof AppSimulatorRoute
+  AppIndexRoute: typeof AppIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppCoachRoute: AppCoachRoute,
+  AppGoalsRoute: AppGoalsRoute,
+  AppPeersRoute: AppPeersRoute,
+  AppPortfolioRoute: AppPortfolioRoute,
+  AppRiskRoute: AppRiskRoute,
+  AppSimulatorRoute: AppSimulatorRoute,
+  AppIndexRoute: AppIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

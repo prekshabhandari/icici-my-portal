@@ -1,0 +1,103 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import {
+  LayoutDashboard,
+  PieChart,
+  Target,
+  Users,
+  Sparkles,
+  ShieldAlert,
+  FlaskConical,
+  Bell,
+  Search,
+  TrendingUp,
+} from "lucide-react";
+import type { ReactNode } from "react";
+
+const nav = [
+  { to: "/", label: "Home", icon: LayoutDashboard },
+  { to: "/portfolio", label: "Portfolio", icon: PieChart },
+  { to: "/goals", label: "Goals", icon: Target },
+  { to: "/peers", label: "Peer Benchmark", icon: Users },
+  { to: "/coach", label: "AI Wealth Coach", icon: Sparkles },
+  { to: "/risk", label: "Risk", icon: ShieldAlert },
+  { to: "/simulator", label: "What-If", icon: FlaskConical },
+] as const;
+
+export function DashboardShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  return (
+    <div className="min-h-screen flex">
+      {/* Sidebar */}
+      <aside className="w-64 shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground flex flex-col">
+        <div className="px-6 py-6 flex items-center gap-3 border-b border-sidebar-border">
+          <div className="size-10 rounded-xl flex items-center justify-center font-bold text-primary-foreground"
+               style={{ background: "var(--gradient-primary)" }}>
+            iD
+          </div>
+          <div>
+            <div className="font-display font-bold leading-tight">ICICI Direct</div>
+            <div className="text-[11px] uppercase tracking-widest text-muted-foreground">Wealth Fitness</div>
+          </div>
+        </div>
+        <nav className="p-3 space-y-1 flex-1">
+          {nav.map((n) => {
+            const Icon = n.icon;
+            const active = pathname === n.to;
+            return (
+              <Link
+                key={n.to}
+                to={n.to}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
+                  active
+                    ? "bg-primary/15 text-primary border border-primary/30"
+                    : "hover:bg-sidebar-accent/10 text-sidebar-foreground/80 border border-transparent"
+                }`}
+              >
+                <Icon className="size-4" />
+                <span className="font-medium">{n.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="p-4 m-3 rounded-xl border border-primary/30 bg-primary/5">
+          <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-wider">
+            <TrendingUp className="size-3.5" /> Wealth Score
+          </div>
+          <div className="mt-2 text-3xl font-display font-bold gradient-text">82</div>
+          <div className="text-xs text-muted-foreground">Excellent — top 18%</div>
+        </div>
+      </aside>
+
+      {/* Main */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <header className="h-16 border-b border-border flex items-center justify-between px-6 bg-background/60 backdrop-blur-xl sticky top-0 z-10">
+          <div className="flex items-center gap-3 flex-1 max-w-md">
+            <Search className="size-4 text-muted-foreground" />
+            <input
+              placeholder="Search stocks, mutual funds, goals…"
+              className="bg-transparent outline-none text-sm w-full placeholder:text-muted-foreground"
+            />
+          </div>
+          <div className="flex items-center gap-4">
+            <button className="relative size-9 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition">
+              <Bell className="size-4" />
+              <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-primary glow" />
+            </button>
+            <div className="flex items-center gap-3">
+              <div className="text-right hidden sm:block">
+                <div className="text-sm font-semibold">Aarav Sharma</div>
+                <div className="text-[11px] text-muted-foreground">Premium · KYC ✓</div>
+              </div>
+              <div className="size-9 rounded-full font-semibold text-sm flex items-center justify-center text-primary-foreground"
+                   style={{ background: "var(--gradient-primary)" }}>
+                AS
+              </div>
+            </div>
+          </div>
+        </header>
+        <main className="flex-1 p-6 lg:p-8 space-y-6 overflow-x-hidden">{children}</main>
+      </div>
+    </div>
+  );
+}
