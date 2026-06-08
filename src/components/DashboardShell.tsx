@@ -10,8 +10,11 @@ import {
   Bell,
   Search,
   TrendingUp,
+  Download,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { exportWealthReport } from "@/lib/exportReport";
+import { toast } from "sonner";
 
 const nav = [
   { to: "/", label: "Home", icon: LayoutDashboard },
@@ -79,19 +82,29 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               className="bg-transparent outline-none text-sm w-full placeholder:text-muted-foreground"
             />
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => {
+                exportWealthReport("Preksha Bhandari");
+                toast.success("Wealth report downloaded", { description: "Your branded PDF is ready." });
+              }}
+              className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-primary-foreground glow"
+              style={{ background: "var(--gradient-primary)" }}
+            >
+              <Download className="size-3.5" /> Export PDF
+            </button>
             <button className="relative size-9 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition">
               <Bell className="size-4" />
               <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-primary glow" />
             </button>
             <div className="flex items-center gap-3">
               <div className="text-right hidden sm:block">
-                <div className="text-sm font-semibold">Aarav Sharma</div>
+                <div className="text-sm font-semibold">Preksha Bhandari</div>
                 <div className="text-[11px] text-muted-foreground">Premium · KYC ✓</div>
               </div>
               <div className="size-9 rounded-full font-semibold text-sm flex items-center justify-center text-primary-foreground"
                    style={{ background: "var(--gradient-primary)" }}>
-                AS
+                PB
               </div>
             </div>
           </div>
