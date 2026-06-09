@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Wallet, TrendingUp, Target, Activity, PiggyBank, Trophy, ShieldCheck } from "lucide-react";
 import {
   Kpi, PortfolioGrowthCard, AllocationDonut, WealthRingsCard,
