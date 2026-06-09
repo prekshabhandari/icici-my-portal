@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Wallet, TrendingUp, Target, Activity, PiggyBank, Trophy, ShieldCheck } from "lucide-react";
 import {
   Kpi, PortfolioGrowthCard, AllocationDonut, WealthRingsCard,
@@ -36,9 +36,9 @@ function Home() {
                     style={{ background: "var(--gradient-primary)" }}>
               Run Wealth Checkup
             </button>
-            <button className="px-4 py-2.5 rounded-lg text-sm font-semibold border border-border hover:bg-muted">
+            <Link to="/invest" className="px-4 py-2.5 rounded-lg text-sm font-semibold border border-border hover:bg-muted">
               Add Investment
-            </button>
+            </Link>
           </div>
         </div>
       </section>

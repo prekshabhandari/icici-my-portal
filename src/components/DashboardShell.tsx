@@ -6,7 +6,8 @@ import {
   Users,
   Sparkles,
   ShieldAlert,
-  FlaskConical,
+  CloudLightning,
+  Zap,
   Bell,
   Search,
   TrendingUp,
@@ -15,15 +16,17 @@ import {
 import type { ReactNode } from "react";
 import { exportWealthReport } from "@/lib/exportReport";
 import { toast } from "sonner";
+import { ChatBot } from "@/components/ChatBot";
 
 const nav = [
   { to: "/", label: "Home", icon: LayoutDashboard },
   { to: "/portfolio", label: "Portfolio", icon: PieChart },
+  { to: "/invest", label: "One-Touch Invest", icon: Zap },
   { to: "/goals", label: "Goals", icon: Target },
   { to: "/peers", label: "Peer Benchmark", icon: Users },
   { to: "/coach", label: "AI Wealth Coach", icon: Sparkles },
   { to: "/risk", label: "Risk", icon: ShieldAlert },
-  { to: "/simulator", label: "What-If", icon: FlaskConical },
+  { to: "/simulator", label: "Market Forecast", icon: CloudLightning },
 ] as const;
 
 export function DashboardShell({ children }: { children: ReactNode }) {
@@ -111,6 +114,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         </header>
         <main className="flex-1 p-6 lg:p-8 space-y-6 overflow-x-hidden">{children}</main>
       </div>
+      <ChatBot />
     </div>
   );
 }
