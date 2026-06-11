@@ -56,17 +56,17 @@ export function ChatBot() {
       {/* Floating button */}
       <button
         onClick={() => setOpen((o) => !o)}
-        className="fixed bottom-6 right-6 z-40 size-14 rounded-full text-primary-foreground flex items-center justify-center glow shadow-2xl transition-transform hover:scale-105"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 size-12 sm:size-14 rounded-full text-primary-foreground flex items-center justify-center glow shadow-2xl transition-transform hover:scale-105"
         style={{ background: "var(--gradient-primary)" }}
         aria-label="Open assistant"
       >
-        {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
+        {open ? <X className="size-5 sm:size-6" /> : <MessageCircle className="size-5 sm:size-6" />}
         {!open && <span className="absolute top-0 right-0 size-3 rounded-full bg-success border-2 border-background" />}
       </button>
 
       {/* Panel */}
       {open && (
-        <div className="fixed bottom-24 right-6 z-40 w-[min(92vw,380px)] h-[min(70vh,560px)] surface flex flex-col overflow-hidden border-primary/30 shadow-2xl">
+        <div className="fixed bottom-20 right-4 left-4 sm:left-auto sm:bottom-24 sm:right-6 z-40 sm:w-[min(92vw,380px)] h-[min(70vh,560px)] surface flex flex-col overflow-hidden border-primary/30 shadow-2xl">
           <div className="p-4 border-b border-border flex items-center gap-3"
                style={{ background: "var(--gradient-hero)" }}>
             <div className="size-9 rounded-xl flex items-center justify-center text-primary-foreground"

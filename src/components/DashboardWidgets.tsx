@@ -95,10 +95,10 @@ export function PortfolioGrowthCard() {
 
 export function AllocationDonut() {
   return (
-    <div className="surface p-6">
+    <div className="surface p-5 sm:p-6">
       <h3 className="text-lg font-display font-bold">Asset Allocation</h3>
       <p className="text-xs text-muted-foreground">Across all product classes</p>
-      <div className="mt-4 grid grid-cols-2 gap-2 items-center">
+      <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
         <ResponsiveContainer width="100%" height={200}>
           <RePieChart>
             <Pie data={allocationData} dataKey="value" innerRadius={55} outerRadius={85} paddingAngle={3} stroke="none">
@@ -110,11 +110,11 @@ export function AllocationDonut() {
         <div className="space-y-1.5 text-xs">
           {allocationData.map((d) => (
             <div key={d.name} className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-2">
-                <span className="size-2.5 rounded-sm" style={{ background: d.color }} />
-                <span className="text-muted-foreground">{d.name}</span>
+              <span className="flex items-center gap-2 min-w-0">
+                <span className="size-2.5 rounded-sm shrink-0" style={{ background: d.color }} />
+                <span className="text-muted-foreground truncate">{d.name}</span>
               </span>
-              <span className="font-semibold">{d.value}%</span>
+              <span className="font-semibold shrink-0">{d.value}%</span>
             </div>
           ))}
         </div>
