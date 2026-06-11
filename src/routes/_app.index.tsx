@@ -19,29 +19,30 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="surface p-6 lg:p-8 relative overflow-hidden">
+      <section className="surface p-5 sm:p-6 lg:p-8 relative overflow-hidden">
         <div className="absolute inset-0 opacity-60" style={{ background: "var(--gradient-hero)" }} />
-        <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div>
+        <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="min-w-0">
             <div className="text-[11px] uppercase tracking-widest text-primary font-semibold">Good evening, Preksha</div>
-            <h1 className="mt-1 text-3xl lg:text-4xl font-display font-bold">
+            <h1 className="mt-1 text-2xl sm:text-3xl lg:text-4xl font-display font-bold">
               Your wealth is <span className="gradient-text">fit & growing</span>
             </h1>
             <p className="mt-2 text-sm text-muted-foreground max-w-xl">
               Net worth up 14.2% YTD across stocks, mutual funds, ETFs, NPS and gold. Three new coach insights waiting for you.
             </p>
           </div>
-          <div className="flex gap-3">
-            <button className="px-4 py-2.5 rounded-lg text-sm font-semibold text-primary-foreground glow"
+          <div className="flex flex-wrap gap-3">
+            <button className="flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-sm font-semibold text-primary-foreground glow"
                     style={{ background: "var(--gradient-primary)" }}>
               Run Wealth Checkup
             </button>
-            <Link to="/invest" className="px-4 py-2.5 rounded-lg text-sm font-semibold border border-border hover:bg-muted">
+            <Link to="/invest" className="flex-1 sm:flex-none text-center px-4 py-2.5 rounded-lg text-sm font-semibold border border-border hover:bg-muted">
               Add Investment
             </Link>
           </div>
         </div>
       </section>
+
 
       {/* KPIs */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
