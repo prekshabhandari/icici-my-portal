@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app.index'
+import { Route as AppWatchlistRouteImport } from './routes/_app.watchlist'
 import { Route as AppSimulatorRouteImport } from './routes/_app.simulator'
 import { Route as AppRiskRouteImport } from './routes/_app.risk'
 import { Route as AppPortfolioRouteImport } from './routes/_app.portfolio'
@@ -26,6 +27,11 @@ const AppRoute = AppRouteImport.update({
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWatchlistRoute = AppWatchlistRouteImport.update({
+  id: '/watchlist',
+  path: '/watchlist',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSimulatorRoute = AppSimulatorRouteImport.update({
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/portfolio': typeof AppPortfolioRoute
   '/risk': typeof AppRiskRoute
   '/simulator': typeof AppSimulatorRoute
+  '/watchlist': typeof AppWatchlistRoute
 }
 export interface FileRoutesByTo {
   '/coach': typeof AppCoachRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/portfolio': typeof AppPortfolioRoute
   '/risk': typeof AppRiskRoute
   '/simulator': typeof AppSimulatorRoute
+  '/watchlist': typeof AppWatchlistRoute
   '/': typeof AppIndexRoute
 }
 export interface FileRoutesById {
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/_app/portfolio': typeof AppPortfolioRoute
   '/_app/risk': typeof AppRiskRoute
   '/_app/simulator': typeof AppSimulatorRoute
+  '/_app/watchlist': typeof AppWatchlistRoute
   '/_app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/portfolio'
     | '/risk'
     | '/simulator'
+    | '/watchlist'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/coach'
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/portfolio'
     | '/risk'
     | '/simulator'
+    | '/watchlist'
     | '/'
   id:
     | '__root__'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/_app/portfolio'
     | '/_app/risk'
     | '/_app/simulator'
+    | '/_app/watchlist'
     | '/_app/'
   fileRoutesById: FileRoutesById
 }
@@ -148,6 +160,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/watchlist': {
+      id: '/_app/watchlist'
+      path: '/watchlist'
+      fullPath: '/watchlist'
+      preLoaderRoute: typeof AppWatchlistRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/simulator': {
@@ -210,6 +229,7 @@ interface AppRouteChildren {
   AppPortfolioRoute: typeof AppPortfolioRoute
   AppRiskRoute: typeof AppRiskRoute
   AppSimulatorRoute: typeof AppSimulatorRoute
+  AppWatchlistRoute: typeof AppWatchlistRoute
   AppIndexRoute: typeof AppIndexRoute
 }
 
@@ -221,6 +241,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPortfolioRoute: AppPortfolioRoute,
   AppRiskRoute: AppRiskRoute,
   AppSimulatorRoute: AppSimulatorRoute,
+  AppWatchlistRoute: AppWatchlistRoute,
   AppIndexRoute: AppIndexRoute,
 }
 
@@ -232,13 +253,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
