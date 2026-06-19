@@ -10,6 +10,7 @@ import { ChatBot } from "@/components/ChatBot";
 import { useWealth } from "@/lib/store";
 import { useNow, greetingFor } from "@/hooks/useNow";
 import { ProfileModal } from "@/components/ProfileModal";
+import { CommandPalette } from "@/components/CommandPalette";
 
 const nav = [
   { to: "/", label: "Home", icon: LayoutDashboard },
@@ -27,6 +28,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const profile = useWealth((s) => s.profile);
   const now = useNow(1000);
 
@@ -106,10 +108,15 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center gap-2 ml-4 flex-1 max-w-sm px-3 py-1.5 rounded-lg border border-border bg-muted/30">
+            <button onClick={() => setPaletteOpen(true)}
+                    className="hidden lg:flex items-center gap-2 ml-4 flex-1 max-w-sm px-3 py-1.5 rounded-lg border border-border bg-muted/30 hover:border-primary/40 transition text-left">
               <Search className="size-4 text-muted-foreground shrink-0" />
-              <input placeholder="Search stocks, MFs, goals…" className="bg-transparent outline-none text-sm w-full placeholder:text-muted-foreground" />
-            </div>
+              <span className="text-sm text-muted-foreground flex-1 truncate">Search stocks, MFs, goals…</span>
+              <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-background border border-border tabular-nums">⌘K</kbd>
+            </button>
+            <button onClick={() => setPaletteOpen(true)} className="lg:hidden size-9 rounded-lg border border-border flex items-center justify-center shrink-0" aria-label="Search">
+              <Search className="size-4" />
+            </button>
 
             <div className="flex items-center gap-2 sm:gap-3 ml-auto shrink-0">
               <button onClick={() => { exportWealthReport(`${profile.firstName} ${profile.lastName}`); toast.success("Wealth report downloaded"); }}
@@ -145,6 +152,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       </div>
       <ChatBot />
       {profileOpen && <ProfileModal onClose={() => setProfileOpen(false)} />}
+      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
     </div>
   );
 }
